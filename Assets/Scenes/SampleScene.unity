@@ -308,7 +308,11 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   speed: 5
+  lastFire: 0
+  fireRate: 1
   Target: {fileID: 333606037}
+  muzzle: {fileID: 723848887}
+  boolet: {fileID: 4807589494325385587, guid: d0b4b603ebd760141ab17de0fa36b4cf, type: 3}
 --- !u!1 &519420028
 GameObject:
   m_ObjectHideFlags: 0
@@ -541,7 +545,7 @@ GameObject:
   - component: {fileID: 723848887}
   - component: {fileID: 723848888}
   m_Layer: 0
-  m_Name: Square
+  m_Name: muzzle
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0

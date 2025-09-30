@@ -3,8 +3,12 @@ using UnityEngine;
 public class spinner : MonoBehaviour
 {
     public float speed;
+    float lastFire;
+    public float fireRate;
 
     public Transform Target;
+    public Transform muzzle;
+    public GameObject boolet;
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
@@ -28,8 +32,15 @@ public class spinner : MonoBehaviour
         var newRot = Quaternion.Lerp(this.transform.rotation, rot, speed * Time.deltaTime);
         this.transform.rotation = newRot;
 
-        Debug.Log($"Testing {TargetAngle} Dot is {Vector3.Dot(direction.normalized, this.transform.up)}");
+        // dot and shoot
+        var TurretLOS = Vector3.Dot(direction.normalized, this.transform.up);
+        if (TurretLOS > 0.95 && Time.time >= lastFire + fireRate)
+        {
+            Instantiate(boolet, muzzle.position, muzzle.rotation);
+            lastFire = Time.time;
+        }
 
-        // mid boss is under attack bro
+        // numbers
+        Debug.Log($"Testing {TargetAngle} Dot is {Vector3.Dot(direction.normalized, this.transform.up)}, The time is {Time.time}");
     }
 }
